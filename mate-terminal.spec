@@ -47,7 +47,7 @@ Emulator terminala dla środowiska MATE.
 
 %prep
 %setup -q
-%patch0 -p1
+%patch -P0 -p1
 
 %{__sed} -i -e '1s,/usr/bin/env python,/usr/bin/python,' mate-terminal.wrapper
 
