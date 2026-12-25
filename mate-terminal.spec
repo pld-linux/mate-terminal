@@ -1,16 +1,17 @@
 Summary:	MATE Terminal Emulator
 Summary(pl.UTF-8):	Emulator terminala dla środowiska MATE
 Name:		mate-terminal
-Version:	1.28.1
+Version:	1.28.3
 Release:	1
 License:	GPL v3+
 Group:		X11/Applications
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
-# Source0-md5:	53426fa59b94b761aa570c672a0f9986
+#Source0Download: https://github.com/mate-desktop/mate-terminal/releases
+Source0:	https://github.com/mate-desktop/mate-terminal/releases/download/v%{version}/%{name}-%{version}.tar.xz
+# Source0-md5:	0b601387ccb69b5b763a1c2b7668c9e2
 Patch0:		wordseps.patch
 URL:		https://wiki.mate-desktop.org/mate-desktop/applications/mate-terminal/
 BuildRequires:	autoconf >= 2.53
-BuildRequires:	automake >= 1:1.9
+BuildRequires:	automake >= 1:1.11
 BuildRequires:	bison
 BuildRequires:	dconf-devel >= 0.13.4
 BuildRequires:	desktop-file-utils
@@ -31,12 +32,12 @@ BuildRequires:	xorg-lib-libSM-devel >= 1.0.0
 BuildRequires:	xorg-lib-libX11-devel
 BuildRequires:	xz
 BuildRequires:	yelp-tools
-Requires:	dconf >= 0.13.4
-Requires:	glib2 >= 1:2.50.0
-Requires:	gtk+3 >= 3.22.0
+Requires:	dconf%{?_isa} >= 0.13.4
+Requires:	glib2%{?_isa} >= 1:2.50.0
+Requires:	gtk+3%{?_isa} >= 3.22.0
 # org.mate.interface configuration scheme
 Requires:	mate-desktop >= 1.24.0
-Requires:	vte >= 0.49.1
+Requires:	vte%{?_isa} >= 0.49.1
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
